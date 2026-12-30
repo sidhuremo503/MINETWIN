@@ -218,58 +218,46 @@ export function HomePage() {
 
   return (
     <div className="bg-[#0B0F17] text-[#F5F6F8]">
-      {/* ============ SECTION 1: CINEMATIC DEPTH-LAYERED HERO ============ */}
+      {/* ============ SECTION 1: CINEMATIC FULL-BLEED REAL PLANT HERO ============ */}
       <section ref={heroRef} className="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-between">
-        {/* Background dusk open-pit copper mine & concentrator */}
+        {/* Background real mineral processing plant photograph with subtle scroll parallax */}
         <motion.div style={{ scale: bgScale }} className="absolute inset-0">
-          <svg
-            viewBox="0 0 1600 900"
-            preserveAspectRatio="xMidYMid slice"
-            className="h-full w-full"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#0D1626" />
-                <stop offset="32%" stopColor="#1E304D" />
-                <stop offset="56%" stopColor="#65534E" />
-                <stop offset="68%" stopColor="#C86D31" />
-                <stop offset="76%" stopColor="#F5B263" />
-                <stop offset="100%" stopColor="#0B0F17" />
-              </linearGradient>
-              <radialGradient id="hSun" cx="62%" cy="62%" r="36%">
-                <stop offset="0%" stopColor="#FFF4D2" stopOpacity="0.95" />
-                <stop offset="22%" stopColor="#F7A149" stopOpacity="0.58" />
-                <stop offset="55%" stopColor="#B84E21" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#0B0F17" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="1600" height="900" fill="url(#hSky)" />
-            <ellipse cx="990" cy="545" rx="700" ry="330" fill="url(#hSun)" />
-            <circle cx="990" cy="500" r="46" fill="#FFF0C8" opacity="0.86" />
-            <ellipse cx="320" cy="215" rx="310" ry="32" fill="#475569" opacity="0.2" />
-            <ellipse cx="1260" cy="190" rx="350" ry="36" fill="#3B4A61" opacity="0.18" />
-            <path
-              d="M0,515 L140,468 L290,486 L440,445 L620,492 L780,478 L960,452 L1140,482 L1330,432 L1490,464 L1600,442 L1600,660 L0,660 Z"
-              fill="#1E2738"
-              opacity="0.92"
-            />
-          </svg>
+          <img
+            src="/hero-plant.jpg"
+            alt="Dusk view of an industrial mineral processing plant with thickener tanks, slurry pipelines, and steel conveyor trusses"
+            className="h-full w-full object-cover object-[center_45%]"
+          />
         </motion.div>
 
-        {/* Subtle grid blueprint overlay */}
-        <div className="absolute inset-0 grid-blueprint opacity-35 pointer-events-none" />
+        {/* Cinematic dusk scrim & subtle copper warmth for strong headline readability */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(11,15,23,0.72) 0%, rgba(11,15,23,0.44) 40%, rgba(11,15,23,0.68) 76%, #0B0F17 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse 70% 55% at 50% 42%, rgba(232,121,36,0.14), transparent 72%)',
+          }}
+        />
 
-        {/* Depth-layered monumental display title behind the foreground mine rim */}
+        {/* Subtle grid blueprint overlay */}
+        <div className="absolute inset-0 grid-blueprint opacity-25 pointer-events-none" />
+
+        {/* Centered monumental display title over the real plant photography */}
         <motion.div
           style={{ y: titleY, opacity: titleOpacity }}
-          className="relative z-10 flex flex-col items-center text-center pt-28 sm:pt-32 px-6"
+          className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-28 pb-16 px-6"
         >
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B0F17]/55 px-4 py-1.5 text-xs font-medium tracking-[0.18em] uppercase text-[#F59A52] backdrop-blur-md"
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0B0F17]/60 px-4 py-1.5 text-xs font-medium tracking-[0.18em] uppercase text-[#F59A52] backdrop-blur-md"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Copper Processing Digital Twin
@@ -279,7 +267,7 @@ export function HomePage() {
             initial={{ opacity: 0, y: 36 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display font-bold uppercase tracking-[0.06em] text-white leading-[0.88] text-[clamp(3.8rem,13vw,10.5rem)] drop-shadow-[0_18px_48px_rgba(0,0,0,0.55)]"
+            className="font-display font-bold uppercase tracking-[0.06em] text-white leading-[0.88] text-[clamp(3.8rem,13vw,10.5rem)] drop-shadow-[0_18px_48px_rgba(0,0,0,0.65)]"
           >
             MINETWIN
           </motion.h1>
@@ -288,7 +276,7 @@ export function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.16 }}
-            className="mt-4 font-display text-lg sm:text-2xl font-medium tracking-[0.16em] uppercase text-[#F5F6F8]/95"
+            className="mt-4 font-display text-lg sm:text-2xl font-medium tracking-[0.16em] uppercase text-[#F5F6F8]/95 drop-shadow-[0_6px_18px_rgba(0,0,0,0.55)]"
           >
             Simulate <span className="text-[#E87924] mx-1.5">·</span> Analyse{' '}
             <span className="text-[#E87924] mx-1.5">·</span> Optimise
@@ -298,7 +286,7 @@ export function HomePage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.28 }}
-            className="mt-4 max-w-2xl text-sm sm:text-base text-[#D1D5DB] leading-relaxed"
+            className="mt-4 max-w-2xl text-sm sm:text-base text-[#E5E7EB] leading-relaxed drop-shadow-[0_4px_14px_rgba(0,0,0,0.6)]"
           >
             An AI-powered digital twin for mineral processing plants integrating closed-circuit
             physics simulation, real industrial datasets, SHAP explainability, and multi-objective
@@ -313,82 +301,19 @@ export function HomePage() {
           >
             <Link
               to="/overview"
-              className="inline-flex items-center gap-2 rounded-md bg-[#D66818] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(232,121,36,0.35)] transition hover:bg-[#E87924]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#D66818] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(232,121,36,0.4)] transition hover:bg-[#E87924]"
             >
               Explore Dashboard
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href="#technology"
-              className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-[#0B0F17]/50 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:border-[#E87924]/70 hover:bg-[#172337]/70"
+              className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-[#0B0F17]/55 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:border-[#E87924]/70 hover:bg-[#172337]/75"
             >
               Discover Technology
             </a>
           </motion.div>
         </motion.div>
-
-        {/* Foreground terraced pit & concentrator cutout silhouette overlapping headline bottom */}
-        <div className="pointer-events-none relative z-20 -mt-12 sm:-mt-20 w-full">
-          <svg
-            viewBox="0 0 1600 320"
-            preserveAspectRatio="xMidYMax slice"
-            className="block w-full h-[180px] sm:h-[250px] lg:h-[290px]"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="fgLeft" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#3B2D32" />
-                <stop offset="100%" stopColor="#0D131D" />
-              </linearGradient>
-              <linearGradient id="fgRight" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4A3834" />
-                <stop offset="100%" stopColor="#0B0F17" />
-              </linearGradient>
-            </defs>
-            <path d="M0,78 L310,98 L585,134 L735,172 L590,260 L0,310 Z" fill="url(#fgLeft)" />
-            <path d="M0,116 L335,136 L595,174" stroke="#855843" strokeWidth="3.5" fill="none" opacity="0.52" />
-            <path d="M0,158 L350,178 L545,214" stroke="#6E4A39" strokeWidth="4" fill="none" opacity="0.48" />
-            <path d="M0,204 L310,226 L490,265" stroke="#53382D" strokeWidth="5" fill="none" opacity="0.45" />
-
-            <path d="M1600,66 L1220,94 L885,148 L745,184 L960,280 L1600,320 Z" fill="url(#fgRight)" />
-            <path d="M1600,110 L1195,136 L868,186" stroke="#8E6146" strokeWidth="3.5" fill="none" opacity="0.44" />
-            <path d="M1600,154 L1175,182 L848,228" stroke="#614537" strokeWidth="4.5" fill="none" opacity="0.45" />
-
-            {/* Concentrator steel complex */}
-            <g fill="#0E1520" stroke="#35465F" strokeWidth="1.2">
-              <rect x="1150" y="34" width="182" height="122" />
-              <rect x="1182" y="2" width="118" height="32" />
-              <rect x="1044" y="54" width="70" height="102" />
-              <rect x="1060" y="22" width="40" height="32" />
-              <line x1="1112" y1="72" x2="1154" y2="38" stroke="#5C6F8C" strokeWidth="6" />
-              <line x1="1332" y1="64" x2="1484" y2="128" stroke="#5C6F8C" strokeWidth="7" />
-              <line x1="1384" y1="88" x2="1384" y2="168" stroke="#384961" strokeWidth="4" />
-              <line x1="1434" y1="110" x2="1434" y2="176" stroke="#384961" strokeWidth="4" />
-              <rect x="1352" y="118" width="96" height="46" rx="3" />
-              <rect x="1486" y="56" width="38" height="102" />
-              <rect x="1530" y="72" width="38" height="86" />
-            </g>
-            <g fill="#FBBF24" opacity="0.9">
-              <circle cx="1078" cy="36" r="2.8" />
-              <circle cx="1202" cy="18" r="2.8" />
-              <circle cx="1244" cy="18" r="2.8" />
-              <circle cx="1282" cy="18" r="2.8" />
-              <circle cx="1216" cy="64" r="3" />
-              <circle cx="1268" cy="64" r="3" />
-              <circle cx="1312" cy="92" r="2.5" />
-            </g>
-            {/* Haul truck */}
-            <g transform="translate(760,152) scale(0.95)">
-              <rect x="0" y="18" width="46" height="16" rx="2" fill="#D99829" />
-              <polygon points="4,-2 44,2 40,18 0,18" fill="#E3A83B" />
-              <rect x="34" y="6" width="10" height="8" rx="1" fill="#1E293B" />
-              <circle cx="12" cy="36" r="8" fill="#111827" stroke="#374151" strokeWidth="2" />
-              <circle cx="38" cy="36" r="8" fill="#111827" stroke="#374151" strokeWidth="2" />
-              <circle cx="48" cy="24" r="2.6" fill="#FEF08A" />
-            </g>
-            <path d="M0,255 L260,268 L620,285 L980,270 L1320,265 L1600,250 L1600,320 L0,320 Z" fill="#0B0F17" />
-          </svg>
-        </div>
 
         {/* Anchored Quick-Scenario Launcher (inspired by reference filter bar) */}
         <div className="relative z-30 w-full bg-[#0B0F17] border-t border-white/10">
