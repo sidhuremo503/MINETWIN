@@ -77,8 +77,7 @@ export function OverviewPage() {
 
       {error && (
         <div className="mt-6 rounded-md border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200">
-          {error} — Start FastAPI backend with{' '}
-          <code className="font-mono text-xs">uvicorn src.api.main:app --port 8000</code>
+          {error}
         </div>
       )}
 

@@ -31,11 +31,11 @@ export function PlantProvider({ children }: { children: React.ReactNode }) {
     setLoading(true)
     setError(null)
     try {
-      const data = await api.simulateFull(target)
+      const { data } = await api.simulateFullWithMeta(target)
       setSimulation(data)
       setApiOnline(true)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not reach MINETWIN FastAPI backend.')
+      setError(err instanceof Error ? err.message : 'Simulation failed.')
       setApiOnline(false)
     } finally {
       setLoading(false)

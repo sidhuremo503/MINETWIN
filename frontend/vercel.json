@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|snapshots/|hero-plant\\.jpg|favicon\\.ico).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
