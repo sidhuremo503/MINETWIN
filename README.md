@@ -1,6 +1,7 @@
 # MINETWIN — AI-Powered Mineral Processing Plant Digital Twin
 
-> **Simulate. Analyse. Optimise.**
+> **Live Demo:** [https://minetwin-one.vercel.app](https://minetwin-one.vercel.app)  
+> **Simulate. Analyse. Optimise.**  
 > A full-stack, physics-informed mineral processing plant digital twin combining closed-circuit engineering simulation, real industrial flotation datasets, explainable AI soft sensors, multi-objective Pareto optimisation, and a cinematic React + TypeScript + FastAPI web application.
 
 ---
