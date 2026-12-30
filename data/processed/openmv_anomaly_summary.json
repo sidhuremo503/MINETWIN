@@ -1,0 +1,9 @@
+{
+  "data_origin": "real_industrial_zinc_lead_plc",
+  "rows": 2922,
+  "anomaly_count": 110,
+  "anomaly_pct": 3.76,
+  "sensor_spike_count": 7,
+  "process_regime_count": 103,
+  "disclaimer": "An anomaly alert indicates readings outside learned operating patterns \u2014 it is NOT proof of equipment failure and requires engineering review."
+}

@@ -1,0 +1,81 @@
+# MINETWIN — Equipment Parameters & Operating Bounds
+# Used for physical simulation, sensitivity checks, and NSGA-II / Optuna optimisation.
+
+mill:
+  min_feed_rate_tph: 250.0
+  max_feed_rate_tph: 650.0
+  min_p80_um: 65.0
+  max_p80_um: 250.0
+  installed_power_kw: 6200.0
+  max_power_utilization_pct: 95.0
+  optimal_p80_liberation_um: 105.0  # Reference P80 for liberation-recovery coupling
+  breakage_slope_gamma: 1.0         # Rosin-Rammler / Gates-Gaudin-Schuhmann spread factor
+
+hydrocyclone:
+  cyclone_diameter_m: 0.66          # D_c (26-inch nominal hydrocyclone)
+  inlet_diameter_m: 0.22            # D_i
+  vortex_finder_m: 0.26             # D_o
+  spigot_diameter_m: 0.13           # D_u
+  cylinder_length_m: 0.90           # h
+  min_pressure_kpa: 60.0
+  max_pressure_kpa: 190.0
+  size_classes_um:                  # 16 geometric sieve size classes (upper bounds, µm)
+    - 15.0
+    - 25.0
+    - 38.0
+    - 53.0
+    - 75.0
+    - 106.0
+    - 150.0
+    - 212.0
+    - 300.0
+    - 425.0
+    - 600.0
+    - 850.0
+    - 1180.0
+    - 1700.0
+    - 2360.0
+    - 4750.0
+
+flotation_bounds:
+  rougher_residence_time_min: [6.0, 22.0]
+  scavenger_residence_time_min: [8.0, 24.0]
+  cleaner_residence_time_min: [6.0, 18.0]
+  collector_gpt: [15.0, 75.0]
+  frother_gpt: [10.0, 45.0]
+  air_flow_m3_min: [25.0, 70.0]
+  froth_depth_cm: [10.0, 30.0]
+  pulp_ph: [8.5, 11.5]
+  flotation_solids_pct: [26.0, 40.0]
+
+ore_drift_scenarios:
+  baseline:
+    label: "Baseline Medium-Hard Ore"
+    bond_work_index_kwh_t: 14.0
+    copper_grade_pct: 0.80
+    feed_f80_um: 10000.0
+  soft_ore:
+    label: "Soft High-Grade Domain"
+    bond_work_index_kwh_t: 10.0
+    copper_grade_pct: 0.95
+    feed_f80_um: 9500.0
+  hard_ore:
+    label: "Hard Low-Grade Domain"
+    bond_work_index_kwh_t: 18.0
+    copper_grade_pct: 0.65
+    feed_f80_um: 11000.0
+  extreme_hard_ore:
+    label: "Extreme Hardness Spike"
+    bond_work_index_kwh_t: 21.0
+    copper_grade_pct: 0.58
+    feed_f80_um: 12000.0
+
+optimisation_decision_bounds:
+  feed_rate_tph: [350.0, 600.0]
+  target_p80_um: [80.0, 210.0]
+  collector_gpt: [15.0, 70.0]
+  air_flow_m3_min: [28.0, 65.0]
+  froth_depth_cm: [12.0, 28.0]
+  rougher_time_min: [8.0, 20.0]
+  flotation_solids_pct: [28.0, 38.0]
+  recycle_efficiency: [0.65, 0.92]

@@ -1,0 +1,84 @@
+# MINETWIN — Hypothetical Copper Ore Processing Plant Configuration
+# NOTE: All values below are illustrative engineering assumptions for simulation.
+# They are NOT measurements from any named operating mine.
+
+plant:
+  name: "MINETWIN Copper Concentrator (Simulated)"
+  commodity: "Cu"
+  data_origin: "simulated_physics_model"
+  description: >
+    Hypothetical copper porphyry concentrator featuring closed-circuit grinding
+    (crushing + ball mill + hydrocyclone cluster) feeding a rougher-scavenger-cleaner
+    flotation circuit with process water recycle and tailings thickening.
+
+ore_feed:
+  feed_rate_tph: 500.0            # Dry solids fresh feed rate (t/h)
+  copper_grade_pct: 0.80          # Head grade (% Cu)
+  bond_work_index_kwh_t: 14.0     # Ore hardness, Wi (kWh/t)
+  feed_f80_um: 10000.0            # Crushed mill feed F80 (µm)
+  target_p80_um: 150.0            # Target cyclone overflow P80 (µm)
+  moisture_pct: 3.5               # Run-of-mine / feed moisture (wt%)
+  ore_specific_gravity: 2.75      # Solids SG (t/m³)
+  copper_mineral_grade_pct: 34.6  # Chalcopyrite Cu content (% Cu, pure CuFeS2)
+
+grinding_circuit:
+  mill_power_capacity_kw: 6200.0  # Installed grinding motor capacity (kW)
+  mill_efficiency_factor: 1.0     # Bond operating factor (EF = 1.0 baseline)
+  mill_discharge_solids_pct: 70.0 # Mill discharge % solids by mass
+  slurry_water_density: 1.0       # Water density (t/m³)
+  max_circulating_load_pct: 400.0 # Constraint for closed-circuit operation
+  crushing_work_index_kwh_t: 12.5 # Pre-crushing stage Wi (kWh/t)
+  rom_f80_um: 120000.0            # Run-of-mine size before crushing (µm)
+
+hydrocyclone:
+  num_cyclones_operating: 6
+  feed_pressure_kpa: 110.0        # Operating feed pressure (kPa)
+  target_d50c_um: 237.0           # Corrected cut size d50c (µm) -> ~150 µm overflow P80
+  sharpness_m: 3.0                # Lynch-Rao / Rosin-Rammler sharpness index
+  water_to_underflow_fraction: 0.28 # Rf: bypass fraction of water/fines to underflow
+  underflow_solids_target_pct: 74.0 # Nominal cyclone underflow solids cap (wt%)
+
+flotation_circuit:
+  # Illustrative calibrated kinetic parameters (NOT from a named plant)
+  rougher:
+    residence_time_min: 12.0
+    r_inf_cu: 0.88                # Ultimate Cu recovery (fraction)
+    k_cu_min_inv: 0.22            # First-order Cu rate constant (1/min)
+    r_inf_gangue: 0.14            # Ultimate gangue entrainment/recovery (fraction)
+    k_gangue_min_inv: 0.11        # First-order gangue rate constant (1/min)
+    air_flow_m3_min: 45.0         # Design aeration per bank (m³/min)
+    froth_depth_cm: 18.0          # Froth depth (cm)
+    collector_gpt: 35.0           # Collector dosage (g/t dry feed)
+    frother_gpt: 22.0             # Frother dosage (g/t dry feed)
+    pulp_ph: 10.2                 # Target pH
+  scavenger:
+    residence_time_min: 14.0
+    r_inf_cu: 0.68
+    k_cu_min_inv: 0.15
+    r_inf_gangue: 0.12
+    k_gangue_min_inv: 0.10
+    collector_gpt: 15.0
+    frother_gpt: 10.0
+  cleaner:
+    residence_time_min: 10.0
+    r_inf_cu: 0.93
+    k_cu_min_inv: 0.34
+    r_inf_gangue: 0.24
+    k_gangue_min_inv: 0.13
+    concentrate_solids_pct: 32.0  # Final concentrate slurry % solids
+
+water_and_tailings:
+  target_flotation_solids_pct: 33.0  # Cyclone overflow slurry % solids to flotation
+  tailings_thickener_solids_pct: 58.0 # Underflow % solids sent to TSF
+  concentrate_thickener_solids_pct: 68.0 # Final dewatered concentrate % solids
+  process_water_recycle_efficiency: 0.85 # Fraction of recovered thickener/TSF water reused
+  evaporation_and_seepage_loss_pct: 6.0  # External losses (% of total tailings water)
+  freshwater_cost_usd_m3: 0.85       # Assumed freshwater unit cost ($/m³)
+
+economics_and_targets:
+  energy_cost_usd_kwh: 0.11          # Assumed power tariff ($/kWh)
+  reagent_cost_usd_kg: 3.20          # Blended collector/frother cost ($/kg)
+  min_concentrate_grade_pct: 22.0    # Target Cu concentrate grade constraint (% Cu)
+  min_recovery_pct: 80.0             # Minimum desired Cu recovery (% Cu)
+  copper_price_usd_t: 9000.0         # Illustrative LME Cu price ($/t Cu)
+  closure_tolerance_pct: 0.1         # Numerical mass & water balance closure target (%)
